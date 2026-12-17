@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сайт за 100 € от Петър</title>
+<meta name="claude:search" content="Едностранична оферта за изработка на уебсайт за малък бизнес срещу 100 € за една седмица: безплатен демо сайт, цена с разбивка, калкулатор за първата година, подготовка за Google, стъпки, демонстрации с компютърен и телефонен изглед, въпроси, бриф и запитване. Тъмна основа с четири плътни цвята в геометрични форми и жълт ценови етикет. Прилича на лендинг страница на фрийлансър уеб дизайнер.">
+<meta name="description" content="Сайт за вашия бизнес за 100 €, готов за една седмица. Първо безплатен демо сайт, плащате само ако ви хареса.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;800&family=Prata&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{color-scheme:dark;--bg:#141412;--bg2:#1a1916;--surf:#211f1b;--surf2:#2a2722;--line:#34312b;--ink:#f3eee4;--mute:#aaa394;--sun:#f4cf48;--sun2:#a98c2c;--coral:#ff7058;--sky:#5b9bff;--mint:#3fbf9b;--sun-ink:#1d1700;--e:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Geologica",system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;font-family:"Prata",Georgia,serif;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(34px,4.5vw,64px);line-height:1.06;letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.4vw,48px);line-height:1.1}
+h3{margin:0;font-size:18px;font-weight:600;line-height:1.3}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px;border-radius:6px}
+.w{width:100%;max-width:1240px;margin-inline:auto;padding-inline:max(5vw,16px)}
+.sec{padding-block:clamp(72px,10vw,136px)}
+.alt{background:var(--bg2)}
+.lead{color:var(--mute);max-width:56ch;margin-top:16px;font-size:18px}
+
+/* геометрични знаци: всеки цвят носи смисъл */
+.gl{display:block;width:22px;height:22px;flex:none;border-radius:50%;background:var(--c,var(--sun))}
+.gl.sq{border-radius:4px}
+.gl.tri{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.gl.half{height:11px;border-radius:22px 22px 0 0;margin-top:11px}
+.gl.ph{width:14px;border-radius:4px}
+
+/* поява при скрол: transform и opacity, веднъж */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .55s var(--e) var(--d,0ms),transform .55s var(--e) var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+
+/* бутони */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{--x:0px;--y:0px;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:999px;font:500 16px/1.2 "Geologica",sans-serif;text-decoration:none;text-align:center;cursor:pointer;flex:1 1 210px;max-width:320px;-webkit-tap-highlight-color:transparent;transition:transform .2s var(--e)}
+.btn::before{content:"";position:absolute;left:-70px;top:-70px;width:140px;height:140px;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);transform:translate(var(--x),var(--y));opacity:0;z-index:-1;transition:transform .32s var(--e),opacity .3s var(--e)}
+.btn::after{content:"";position:absolute;inset:0;background:var(--hov);opacity:0;z-index:-2;transition:opacity .25s var(--e)}
+.btn:active{transform:scale(.97)}
+.b1{background:var(--sun);color:var(--sun-ink);--glow:rgba(255,255,255,.7);--hov:#ffe27a}
+.b2{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #5a5447;--glow:rgba(244,207,72,.28);--hov:rgba(255,255,255,.06)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px;flex:none}
+@media(hover:hover){.btn:hover::before,.btn:hover::after{opacity:1}}
+
+/* горна лента */
+.top{position:sticky;top:0;z-index:20;background:rgba(20,20,18,.94);border-bottom:1px solid var(--line)}
+.topi{display:flex;align-items:center;gap:20px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px}
+.brand small{font-weight:400;font-size:14px;color:var(--mute);margin-left:4px}
+.mk{display:grid;grid-template-columns:repeat(2,9px);gap:3px}
+.mk i{width:9px;height:9px;border-radius:50%;background:var(--sun)}
+.mk i:nth-child(2){border-radius:2px;background:var(--coral)}
+.mk i:nth-child(3){border-radius:2px;background:var(--sky)}
+.mk i:nth-child(4){background:var(--mint)}
+.nav{display:none;margin-left:auto;gap:26px;font-size:15px}
+.nav a{text-decoration:none;color:var(--mute);padding-block:10px}
+.nav a:hover{color:var(--ink)}
+.top .btn{margin-left:auto}
+@media(max-width:520px){.brand small{display:none}}
+@media(min-width:1000px){.nav{display:flex}.top .btn{margin-left:8px}}
+
+/* hero */
+.hero{padding-block:clamp(28px,5vw,72px) clamp(64px,8vw,112px)}
+.hg{display:grid;gap:44px}
+.hi{color:var(--mute);font-size:15px;margin-bottom:14px}
+.sub{margin-top:18px;max-width:42ch;font-size:clamp(17px,1.4vw,19px);color:#ddd6c9}
+.demo{margin-top:22px;max-width:48ch;padding-left:16px;border-left:2px solid var(--mint);font-size:15px;color:#ddd6c9}
+.demo b{color:var(--ink);font-weight:600}
+.demo a{color:var(--mint);text-underline-offset:3px}
+@media(min-width:960px){.hg{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);column-gap:clamp(40px,5vw,80px);align-items:center}}
+
+/* ценови етикет */
+.tagw{position:relative;display:inline-block;margin:26px 0 26px 44px;transform:rotate(-3deg);transform-origin:0 50%;transition:transform .4s var(--e)}
+.str{position:absolute;left:-40px;top:50%;width:62px;height:2px;background:linear-gradient(90deg,transparent,#cfc6b6);transform:rotate(-16deg);transform-origin:right center}
+.tag{position:relative;background:var(--sun);color:var(--sun-ink);padding:14px 26px 16px 58px;clip-path:polygon(34px 0,100% 0,100% 100%,34px 100%,0 50%)}
+.tag::after{content:"";position:absolute;left:21px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--bg)}
+.tk{font-size:14px;font-weight:500}
+.tn{font-weight:800;font-size:clamp(54px,5.6vw,84px);line-height:1;letter-spacing:-.04em;margin:2px 0 4px;white-space:nowrap}
+.ts{font-size:14px;line-height:1.45;font-weight:500}
+@media(hover:hover){.tagw:hover{transform:rotate(-1deg)}}
+
+/* композиция: компютър, телефон и плоски форми */
+.comp{--px:0;--py:0;position:relative;aspect-ratio:1/.86;max-width:640px;width:100%;justify-self:center}
+.sh{position:absolute;display:block;transform:translate(calc(var(--px)*var(--k)*1px),calc(var(--py)*var(--k)*1px));transition:transform .5s var(--e)}
+.s1{width:50%;aspect-ratio:1;right:0;top:0;border-radius:50%;background:var(--sun);--k:10}
+.s2{width:30%;aspect-ratio:1;left:0;bottom:8%;border-radius:100% 0 0 0;background:var(--coral);--k:-8}
+.s3{width:30%;height:20%;right:24%;bottom:0;border-radius:6px;background:var(--sky);--k:6}
+.s4{width:16%;aspect-ratio:2/1;left:30%;top:4%;border-radius:999px 999px 0 0;background:var(--mint);--k:-12}
+.comp .desk{position:absolute;left:4%;top:15%;width:80%;--k:3}
+.comp .phone{position:absolute;right:5%;bottom:3%;width:25%;--k:5}
+.cap{position:absolute;left:4%;bottom:0;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14px;text-decoration:none;color:var(--ink)}
+.cap::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.cap:hover{border-color:#5a5447}
+.win{border-radius:10px;overflow:hidden;background:var(--surf2);border:1px solid var(--line);box-shadow:0 30px 60px -22px rgba(0,0,0,.8)}
+.wb{display:flex;align-items:center;gap:6px;padding:8px 12px;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden}
+.wb i{width:9px;height:9px;flex:none;border-radius:50%;background:#4c473d}
+.wb span{margin-left:6px;overflow:hidden;text-overflow:ellipsis}
+.js .rv:not(.in) .scr{background-image:none}
+.scr{aspect-ratio:8/5;background-size:cover;background-position:top center}
+.phone{padding:5px;border-radius:24px;background:#0c0c0b;box-shadow:0 30px 60px -18px rgba(0,0,0,.85),inset 0 0 0 1px #3a372f}
+.phone .scr{aspect-ratio:390/844;border-radius:19px}
+.i-seyed{background-image:url(img/seyed.webp)}
+.i-dogue{background-image:url(img/dogue.webp)}
+.i-dava{background-image:url(img/dava.webp)}
+.m-seyed{background-image:url(img/m-seyed.webp)}
+.m-dogue{background-image:url(img/m-dogue.webp)}
+.m-dava{background-image:url(img/m-dava.webp)}
+
+/* защо */
+.why{display:grid;gap:32px}
+.reasons{list-style:none;padding:0;margin:0;display:grid;border-top:1px solid var(--line)}
+.reasons li{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:18px;row-gap:4px;padding:24px 0;border-bottom:1px solid var(--line)}
+.reasons .gl{grid-row:1/3;margin-top:4px}
+.reasons h3{font-size:20px;font-weight:500}
+.reasons p{color:var(--mute);max-width:52ch}
+@media(min-width:900px){.why{grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:64px}.reasons li{grid-template-columns:22px minmax(0,.7fr) minmax(0,1.3fr)}.reasons .gl{grid-row:1}.reasons p{grid-column:3}}
+
+/* цена */
+.pc{display:grid;gap:16px;margin-top:40px}
+.card{position:relative;border-radius:18px;padding:clamp(24px,3.2vw,44px);background:var(--surf);border:1px solid var(--line)}
+.sup{border-radius:12px;background:var(--surf2);box-shadow:0 28px 56px -18px rgba(0,0,0,.7)}
+@media(min-width:900px){.pc{grid-template-columns:repeat(12,minmax(0,1fr))}.main{grid-column:1/9;grid-row:1}.sup{grid-column:8/13;grid-row:1;align-self:start;margin-top:150px}}
+.num{font-weight:800;font-size:clamp(84px,12vw,168px);line-height:.95;letter-spacing:-.045em;color:var(--sun);margin:14px 0 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num.sm{font-size:clamp(48px,5.4vw,72px);color:var(--coral)}
+.num small{font-size:.36em;letter-spacing:0;font-weight:500;margin-left:.15em}
+.cnt{display:inline-block}
+.once{color:var(--mute)}
+.bar{display:flex;gap:4px;height:12px;margin-top:28px}
+.bar i{flex:var(--w);border-radius:99px;background:var(--sun);transform-origin:left;transition:transform .6s var(--e) .2s}
+.bar i+i{background:var(--sun2);transition-delay:.35s}
+.js .rv:not(.in) .bar i{transform:scaleX(0)}
+.legs{display:flex;gap:4px;margin-top:12px}
+.legs div{flex:var(--w)}
+.legs b{display:block;font-size:22px;font-weight:600}
+.legs span{font-size:14px;color:var(--mute)}
+.free{display:flex;align-items:center;gap:12px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.ticks li{display:flex;gap:12px;align-items:baseline}
+.ticks li::before{content:"";width:7px;height:7px;flex:none;border-radius:2px;background:var(--coral);transform:translateY(-2px)}
+.optional{margin-top:18px;font-size:15px;color:var(--mute)}
+.pc2{display:grid;gap:28px;margin-top:clamp(48px,6vw,72px)}
+@media(min-width:960px){.pc2{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:48px;align-items:start}}
+.notin h3,.calc h3{font-size:clamp(20px,2vw,24px);font-weight:500}
+.notin ul{list-style:none;padding:0;margin:18px 0 0}
+.notin li{display:grid;grid-template-columns:auto minmax(20px,1fr) auto;align-items:baseline;column-gap:10px;padding:16px 0;border-bottom:1px solid var(--line)}
+.notin li::after{content:"";grid-column:2;grid-row:1;border-bottom:2px dotted #4c473d;transform:translateY(-5px)}
+.notin .k{grid-column:1;font-weight:500}
+.notin .v{grid-column:3;grid-row:1;font-weight:600;text-align:right}
+.notin small{grid-column:1/-1;font-size:15px;color:var(--mute);margin-top:2px}
+
+/* калкулатор */
+.calc p.hint{color:var(--mute);font-size:15px;margin-top:6px}
+.ctl{display:grid;gap:4px;margin-top:22px}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:500}
+.ctl output{white-space:nowrap;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.ctl small{font-size:14px;color:var(--mute)}
+input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--sun);cursor:pointer}
+.tot{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.tot span{color:var(--mute)}
+.tot b{font-size:clamp(40px,4.4vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.sbar{position:relative;height:14px;margin-top:18px;border-radius:99px;overflow:hidden;background:var(--line)}
+.sbar i{position:absolute;inset:0;transform-origin:left;transform:translateX(calc(var(--x,0)*1%)) scaleX(var(--s,0));transition:transform .35s var(--e)}
+.c1{--c:var(--sun);background:var(--sun)}
+.c2{--c:var(--sky);background:var(--sky)}
+.c3{--c:var(--coral);background:var(--coral)}
+.c4{--c:var(--mint);background:var(--mint)}
+.leg{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;font-size:15px}
+.leg li{display:flex;align-items:center;gap:8px;color:var(--mute)}
+.leg li i{width:10px;height:10px;border-radius:50%;flex:none}
+.leg b{margin-left:auto;color:var(--ink);font-weight:500;white-space:nowrap}
+@media(max-width:480px){.leg{grid-template-columns:minmax(0,1fr)}}
+
+/* какво получавате */
+.feat{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:16px}
+@media(min-width:640px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.feat{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.feat li{display:grid;gap:12px;align-content:start;padding:26px;border-radius:16px;background:var(--surf);border:1px solid var(--line)}
+.feat b{font-size:22px;font-weight:500;line-height:1.2;margin-top:8px}
+.feat span{color:var(--mute);font-size:15px}
+.own{display:grid;gap:16px;margin-top:16px;padding:clamp(28px,4vw,52px);border-radius:16px;background:#12271f;border:1px solid #23493b}
+.own h3{font-family:"Prata",Georgia,serif;font-weight:400;font-size:clamp(26px,2.8vw,38px);line-height:1.15}
+.own p{color:#cfe3da;max-width:52ch}
+@media(min-width:900px){.own{grid-template-columns:auto minmax(0,1.1fr) minmax(0,1fr);column-gap:40px;align-items:center}}
+.key{display:block;width:56px;height:56px;border-radius:50%;background:var(--mint);position:relative}
+.key::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:3px;background:#12271f}
+
+/* стъпки */
+.st{list-style:none;padding:0;margin:44px 0 0;display:grid;gap:14px;position:relative}
+@media(min-width:1000px){.st{grid-template-columns:repeat(5,minmax(0,1fr))}.st::before{content:"";position:absolute;left:24px;right:24px;top:39px;height:2px;background:var(--line)}}
+.st li{position:relative;padding:24px;border-radius:14px;background:var(--surf);border:1px solid var(--line);display:grid;grid-template-rows:auto auto auto 1fr auto;gap:10px}
+.sn{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c);color:#111;font-weight:800;font-size:15px}
+.kind{font-size:13px;font-weight:600;color:var(--c)}
+.st p{color:var(--mute);font-size:15px}
+.pay i{display:block;position:relative;height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.pay i::after{content:"";position:absolute;inset:0;background:var(--sun);transform-origin:left;transform:scaleX(calc(var(--p) / 100));transition:transform .6s var(--e) .25s}
+.js .rv:not(.in) .pay i::after{transform:scaleX(0)}
+.pay span{display:block;font-size:13px;color:var(--mute);margin-top:8px}
+
+/* демонстрации */
+.exh{display:grid;gap:16px}
+@media(min-width:900px){.exh{grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:64px;align-items:end}}
+.exh p{color:#ddd6c9;max-width:60ch}
+.exg{display:grid;gap:40px;margin-top:48px}
+@media(min-width:900px){.exg{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}.ex.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);column-gap:48px;align-items:center}}
+.ex{margin:0}
+.stage{position:relative;padding:clamp(20px,3vw,40px) clamp(20px,3vw,40px) 0;border-radius:18px;background:var(--tint);overflow:hidden}
+.stage .win{width:84%;border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom:0}
+.stage .phone{position:absolute;right:5%;bottom:-14%;width:24%;transition:transform .4s var(--e)}
+@media(hover:hover){.ex:hover .stage .phone{transform:translateY(-10px)}}
+.ex figcaption{margin-top:18px}
+.ex figcaption b{display:block;font-family:"Prata",Georgia,serif;font-weight:400;font-size:26px}
+.ex figcaption p{color:var(--mute);font-size:15px;margin:6px 0;max-width:46ch}
+.lnk{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--sun);font-weight:500;text-decoration:none}
+.lnk::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.lnk:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* въпроси */
+.faq{display:grid;gap:28px}
+@media(min-width:900px){.faq{grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:64px}}
+.qa{border-top:1px solid var(--line)}
+.qa:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:18px 0;font-weight:500;font-size:18px;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+.pl{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid #5a5447;transition:transform .3s var(--e)}
+.pl::before,.pl::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;margin:-.8px 0 0 -6px;background:currentColor}
+.pl::after{transform:rotate(90deg)}
+details[open] .pl{transform:rotate(45deg)}
+.a{padding:0 48px 22px 0;color:var(--mute);max-width:62ch}
+details[open] .a{animation:qa .34s var(--e)}
+@keyframes qa{from{opacity:0;transform:translateY(-8px)}}
+
+/* контакт */
+.cg{display:grid;gap:28px;margin-top:36px}
+@media(min-width:900px){.cg{grid-template-columns:minmax(0,7fr) minmax(0,4fr);column-gap:48px;align-items:start}}
+.fl{display:grid;gap:8px;margin:0 0 24px;padding:0;border:0}
+.fl>label,legend{font-weight:500;padding:0;margin-bottom:8px}
+.fl>label{margin-bottom:0}
+input[type=text],select,textarea{width:100%;min-height:52px;padding:13px 16px;font:inherit;font-size:16px;color:var(--ink);background:#121210;border:1.5px solid var(--line);border-radius:12px}
+input[type=text]:focus,select:focus,textarea:focus{border-color:#7a7262}
+select{appearance:none;background:#121210 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23aaa394' stroke-width='1.6'/></svg>") no-repeat right 18px center;padding-right:44px}
+textarea{resize:vertical;line-height:1.5}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;display:inline-flex}
+.opts input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.opts span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);font-weight:500}
+.opts input:checked+span{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
+.opts input:focus-visible+span{outline:2px solid var(--sun);outline-offset:3px}
+.mode{margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+#out{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+#out p{color:var(--mute);font-size:15px;margin-bottom:12px}
+#out textarea{margin-bottom:16px}
+#st{margin-top:12px;min-height:1.6em;color:#ffe27a;font-size:15px}
+.side{display:grid;gap:14px}
+.ci{display:grid;gap:6px;padding:22px;border-radius:14px;background:var(--surf);border:1px solid var(--line)}
+.ci>span{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.cv{font-size:clamp(18px,1.7vw,22px);font-weight:500;text-decoration:none;overflow-wrap:anywhere;line-height:1.3}
+.cp{justify-self:start;min-height:44px;padding:0 16px;margin-top:4px;border-radius:999px;border:1.5px solid #5a5447;background:transparent;color:var(--ink);font:500 15px "Geologica",sans-serif;cursor:pointer;transition:transform .2s var(--e)}
+.cp:active{transform:scale(.97)}
+.side>p{color:var(--mute);font-size:15px}
+
+/* долна част */
+footer{border-top:1px solid var(--line);background:var(--bg2)}
+.fg{display:grid;gap:28px;padding-block:44px 28px}
+@media(min-width:800px){.fg{grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr))}}
+.fg p{color:var(--mute);font-size:15px;margin-top:10px;max-width:36ch}
+.fg h3{font-size:15px;font-weight:500;color:var(--mute);margin-bottom:8px}
+.fg ul{list-style:none;padding:0;margin:0}
+.fg li a{display:inline-flex;align-items:center;min-height:40px;text-decoration:none}
+.fg li a:hover{color:var(--sun)}
+.fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:18px 32px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.fb a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="w topi">
+  <a class="brand" href="#top"><span class="mk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Петър<small>уеб дизайн, София</small></a>
+  <nav class="nav" aria-label="Секции"><a href="#cena">Цена</a><a href="#kak">Как протича</a><a href="#primeri">Демонстрации</a><a href="#vaprosi">Въпроси</a><a href="#brif" data-mode="q">Запитване</a></nav>
+  <a class="btn b1 sm" href="viber://chat?number=%2B359885551961">Пиши ми</a>
+ </div>
+</header>
+
+<section class="hero" id="top">
+ <div class="w hg">
+  <div class="lede">
+   <p class="hi">Здравейте! Аз съм Петър, писах ви във Viber.</p>
+   <h1>Сайт за вашия бизнес за една седмица</h1>
+   <p class="sub">Получавате сайт от 3 до 6 страници, който се отваря добре на телефон и е подготвен за търсене в Google.</p>
+   <div class="tagw">
+    <span class="str" aria-hidden="true"></span>
+    <div class="tag">
+     <p class="tk">Изработка на сайт</p>
+     <p class="tn">100 €</p>
+     <p class="ts">еднократно: 35 € при старт и 65 € при предаване</p>
+    </div>
+   </div>
+   <div class="btns">
+    <a class="btn b1" href="#kak">Виж как протича</a>
+    <a class="btn b2" href="viber://chat?number=%2B359885551961">Пиши ми във Viber</a>
+   </div>
+   <p class="demo"><b>Първо безплатен демо сайт.</b> Правя началната страница на вашия сайт, за да видите как ще изглежда. Плащате само ако ви хареса. Имате въпрос? <a href="#brif" data-mode="q">Изпратете запитване</a>.</p>
+  </div>
+  <div class="comp" id="comp">
+   <span class="sh s1" aria-hidden="true"></span><span class="sh s2" aria-hidden="true"></span><span class="sh s3" aria-hidden="true"></span><span class="sh s4" aria-hidden="true"></span>
+   <div class="sh desk win"><div class="wb"><i></i><i></i><i></i><span>peturweb.github.io/seyed-demo</span></div><div class="scr i-seyed" role="img" aria-label="Демо сайтът SEYED на компютър"></div></div>
+   <div class="sh phone"><div class="scr m-seyed" role="img" aria-label="Демо сайтът SEYED на телефон"></div></div>
+   <a class="cap" href="https://peturweb.github.io/seyed-demo/" target="_blank" rel="noopener">Демо за сладкарница SEYED. Отвори го</a>
+  </div>
+ </div>
+</section>
+
+<section class="w sec why" id="zashto">
+ <h2 class="rv">Защо е само 100 €?</h2>
+ <ul class="reasons">
+  <li class="rv"><span class="gl" style="--c:var(--sun)"></span><h3>Работя сам</h3><p>Без офис, служители и посредници. Няма кой да добави своя процент върху цената.</p></li>
+  <li class="rv"><span class="gl sq" style="--c:var(--coral)"></span><h3>Трупам опит</h3><p>Предпочитам да направя повече сайтове на достъпна цена.</p></li>
+  <li class="rv"><span class="gl tri" style="--c:var(--mint)"></span><h3>Нищо не е скрито</h3><p>Всичко, което се плаща отделно, е изброено по-долу, преди да сме започнали.</p></li>
+ </ul>
+</section>
+
+<section class="alt sec" id="cena">
+ <div class="w">
+  <h2 class="rv">Цената, без скрити такси</h2>
+  <div class="pc">
+   <article class="card main rv">
+    <h3>Изработка на сайта</h3>
+    <p class="num"><span class="cnt" data-to="100">100</span> €</p>
+    <p class="once">еднократно</p>
+    <div class="bar" aria-hidden="true"><i style="--w:35"></i><i style="--w:65"></i></div>
+    <div class="legs">
+     <div style="--w:35"><b>35 €</b><span>капаро 35% при старт</span></div>
+     <div style="--w:65"><b>65 €</b><span>остатък при предаване</span></div>
+    </div>
+    <p class="free"><span class="gl" style="--c:var(--mint)"></span>Включен 1 месец безплатна поддръжка след предаването.</p>
+   </article>
+   <article class="card sup rv">
+    <h3>Поддръжка след първия месец</h3>
+    <p class="num sm"><span class="cnt" data-to="20">20</span> €<small>/месец</small></p>
+    <ul class="ticks">
+     <li>смяна на снимки</li>
+     <li>добавяне на нови секции и опции</li>
+     <li>промяна на текстове</li>
+     <li>дребни корекции</li>
+    </ul>
+    <p class="optional">По желание. Можете да я спрете по всяко време.</p>
+   </article>
+  </div>
+  <div class="pc2">
+   <div class="notin rv">
+    <h3>Какво не влиза в 100 €</h3>
+    <ul>
+     <li><span class="k">Домейн</span><span class="v">около 10–30 € на година</span><small>Адресът на сайта, например vashiyat-biznes.bg. Регистрира се на ваше име.</small></li>
+     <li><span class="k">Хостинг</span><span class="v">около 0 € на година</span><small>Зависи от натоварването на сайта.</small></li>
+     <li><span class="k">Снимки и текстове</span><span class="v">от вас</span><small>Вие ги давате, аз ги подреждам на сайта.</small></li>
+    </ul>
+   </div>
+   <div class="card calc rv" id="calc">
+    <h3>Сметка за първата година</h3>
+    <p class="hint">Преместете плъзгачите и вижте колко бихте платили общо.</p>
+    <div class="ctl">
+     <label for="dom">Домейн за година <output id="domv" for="dom">20 €</output></label>
+     <input type="range" id="dom" min="10" max="30" step="1" value="20">
+    </div>
+    <div class="ctl">
+     <label for="mon">Платени месеци поддръжка <output id="monv" for="mon">0 месеца</output></label>
+     <input type="range" id="mon" min="0" max="11" step="1" value="0">
+     <small>Първият месец е безплатен, затова в първата година платените са най-много 11.</small>
+    </div>
+    <div class="tot"><span>Общо за първата година, около</span><b><span id="tot">120</span> €</b></div>
+    <div class="sbar" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div>
+    <ul class="leg">
+     <li><i class="c1"></i>Изработка<b>100 €</b></li>
+     <li><i class="c2"></i>Домейн<b id="l2">20 €</b></li>
+     <li><i class="c3"></i>Поддръжка<b id="l3">0 €</b></li>
+     <li><i class="c4"></i>Хостинг<b>около 0 €</b></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="w sec" id="poluchavate">
+ <h2 class="rv">Какво получавате</h2>
+ <ul class="feat">
+  <li class="rv"><span class="gl" style="--c:var(--sun)"></span><b>3–6 страници</b><span>Колкото са нужни за вашия бизнес, например начало, услуги, галерия и контакти.</span></li>
+  <li class="rv"><span class="gl sq" style="--c:var(--coral)"></span><b>Готов за една седмица</b><span>Толкова отнема изработката, след като одобрите демото.</span></li>
+  <li class="rv"><span class="gl ph" style="--c:var(--sky)"></span><b>Работи на телефон</b><span>Сайтът се подрежда сам за телефон, таблет и компютър.</span></li>
+  <li class="rv"><span class="gl tri" style="--c:var(--mint)"></span><b>Подготвен за Google</b><span>Всяка страница има заглавие и описание за търсачката, сайтът зарежда бързо, а адресът, телефонът и работното време са във вид, който Google разбира. Първо място не може да обещае никой, но сайтът няма да ви спъва.</span></li>
+ </ul>
+ <div class="own rv">
+  <span class="key" aria-hidden="true"></span>
+  <h3>Домейнът и хостингът са на ваше име</h3>
+  <p>Регистрирам ги на вас, не на себе си. Остават ваши, дори някой ден да спрете да работите с мен.</p>
+ </div>
+</section>
+
+<section class="alt sec" id="kak">
+ <div class="w">
+  <h2 class="rv">Как протича</h2>
+  <p class="lead rv">Пет стъпки. Плащате едва след като сте видели демото и то ви харесва.</p>
+  <ol class="st">
+   <li class="rv" style="--c:var(--mint)"><span class="sn">1</span><span class="kind">Безплатно</span><h3>Демо сайт</h3><p>Правя началната страница на вашия сайт с информация за бизнеса ви, за да видите как ще изглежда.</p><div class="pay" style="--p:0"><i></i><span>Платено досега: 0 €</span></div></li>
+   <li class="rv" style="--c:var(--coral)"><span class="sn">2</span><span class="kind">Плащане</span><h3>Капаро 35 €</h3><p>Само ако демото ви хареса. Ако не, спираме и не ми дължите нищо.</p><div class="pay" style="--p:35"><i></i><span>Платено досега: 35 €</span></div></li>
+   <li class="rv" style="--c:var(--sky)"><span class="sn">3</span><span class="kind">Работа</span><h3>Изработка</h3><p>Довършвам останалите страници с вашите снимки и текстове. Отнема до една седмица.</p><div class="pay" style="--p:35"><i></i><span>Платено досега: 35 €</span></div></li>
+   <li class="rv" style="--c:var(--coral)"><span class="sn">4</span><span class="kind">Плащане</span><h3>Предаване и 65 €</h3><p>Показвам ви готовия сайт, пускаме го на вашия домейн и плащате остатъка.</p><div class="pay" style="--p:100"><i></i><span>Платено досега: 100 €</span></div></li>
+   <li class="rv" style="--c:var(--mint)"><span class="sn">5</span><span class="kind">Безплатно</span><h3>Месец поддръжка</h3><p>През първия месец сменям снимки, текстове и дребни неща без доплащане.</p><div class="pay" style="--p:100"><i></i><span>Платено досега: 100 €</span></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="w sec" id="primeri">
+ <div class="exh">
+  <h2 class="rv">Демонстрации</h2>
+  <p class="rv">Това са демо сайтове, не платени поръчки. Направих ги сам по публична информация, за да покажа как би изглеждал сайтът на истински бизнес. Такова демо правя и за вас, безплатно, преди да решите дали искате сайт.</p>
+ </div>
+ <div class="exg">
+  <figure class="ex big rv">
+   <div class="stage" style="--tint:#3a1114">
+    <div class="win"><div class="wb"><i></i><i></i><i></i><span>peturweb.github.io/seyed-demo</span></div><div class="scr i-seyed" role="img" aria-label="Демо сайтът SEYED на компютър"></div></div>
+    <div class="phone"><div class="scr m-seyed" role="img" aria-label="Демо сайтът SEYED на телефон"></div></div>
+   </div>
+   <figcaption><b>SEYED</b><p>Бутикова сладкарница в центъра на София: колекция десерти с цени, работно време и версия на английски.</p><a class="lnk" href="https://peturweb.github.io/seyed-demo/" target="_blank" rel="noopener">Отвори демото SEYED</a></figcaption>
+  </figure>
+  <figure class="ex rv">
+   <div class="stage" style="--tint:#2f2617">
+    <div class="win"><div class="wb"><i></i><i></i><i></i><span>peturweb.github.io/dogue-demo</span></div><div class="scr i-dogue" role="img" aria-label="Демо сайтът DOGUE на компютър"></div></div>
+    <div class="phone"><div class="scr m-dogue" role="img" aria-label="Демо сайтът DOGUE на телефон"></div></div>
+   </div>
+   <figcaption><b>DOGUE</b><p>Груминг студио в Пловдив: услуги, снимки преди и след и бутон за записване на час.</p><a class="lnk" href="https://peturweb.github.io/dogue-demo/" target="_blank" rel="noopener">Отвори демото DOGUE</a></figcaption>
+  </figure>
+  <figure class="ex rv">
+   <div class="stage" style="--tint:#1b2b20">
+    <div class="win"><div class="wb"><i></i><i></i><i></i><span>peturweb.github.io/dava-demo</span></div><div class="scr i-dava" role="img" aria-label="Демо сайтът DAVA на компютър"></div></div>
+    <div class="phone"><div class="scr m-dava" role="img" aria-label="Демо сайтът DAVA на телефон"></div></div>
+   </div>
+   <figcaption><b>DAVA</b><p>Пекарна и кафе в София: витрина с продуктите, работно време и как да стигнете.</p><a class="lnk" href="https://peturweb.github.io/dava-demo/" target="_blank" rel="noopener">Отвори демото DAVA</a></figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="alt sec" id="vaprosi">
+ <div class="w faq">
+  <h2 class="rv">Въпроси преди да платите</h2>
+  <div id="faq">
+   <details class="qa"><summary>Колко време отнема?<span class="pl" aria-hidden="true"></span></summary><div class="a">Първо правя безплатното демо на началната страница. След като го одобрите и дадете капарото, сайтът е готов до една седмица.</div></details>
+   <details class="qa"><summary>Какво става, ако демото не ми хареса?<span class="pl" aria-hidden="true"></span></summary><div class="a">Казвате ми и спираме. Не плащате нищо, защото капарото се дава само ако демото ви хареса.</div></details>
+   <details class="qa"><summary>Има ли скрити такси?<span class="pl" aria-hidden="true"></span></summary><div class="a">Не. Изработката е 100 €. Отделно се плащат само домейнът и хостингът, които са на ваше име, и поддръжката след първия месец, ако я искате.</div></details>
+   <details class="qa"><summary>Кой е собственик на домейна?<span class="pl" aria-hidden="true"></span></summary><div class="a">Вие. Регистрирам домейна и хостинга на ваше име. Ако някой ден спрем да работим заедно, те остават ваши.</div></details>
+   <details class="qa"><summary>Мога ли да спра поддръжката? Сайтът остава ли?<span class="pl" aria-hidden="true"></span></summary><div class="a">Да, можете да я спрете по всяко време. Сайтът остава онлайн, докато домейнът и хостингът са платени, защото са ваши. Промените по него просто ще правите сами или с друг човек.</div></details>
+   <details class="qa"><summary>А ако искам онлайн магазин?<span class="pl" aria-hidden="true"></span></summary><div class="a">Онлайн магазинът е по-голям проект и не влиза в цената от 100 €. Пишете ми какво продавате и колко продукта имате, и ще ви кажа честно дали мога да го направя и колко ще струва.</div></details>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="brif">
+ <div class="w">
+  <h2 class="rv">Разкажете ми за бизнеса си</h2>
+  <p class="lead rv">Попълнете краткия бриф или просто ми задайте въпрос. Отговорите стават готово съобщение, което ми пращате във Viber или по имейл.</p>
+  <div class="cg">
+   <form class="card rv" id="brief" novalidate>
+    <fieldset class="fl mode">
+     <legend>Какво искате?</legend>
+     <div class="opts">
+      <label><input type="radio" id="m1" name="mode" value="b" checked><span>Искам сайт</span></label>
+      <label><input type="radio" id="m2" name="mode" value="q"><span>Имам въпрос</span></label>
+     </div>
+    </fieldset>
+    <div id="pb">
+     <div class="fl">
+      <label for="biz">Какъв е бизнесът ви?</label>
+      <input type="text" id="biz" name="biz" placeholder="например фризьорски салон в Люлин" autocomplete="off">
+     </div>
+     <fieldset class="fl">
+      <legend>Имате ли лого?</legend>
+      <div class="opts">
+       <label><input type="radio" id="logo1" name="logo" value="Да"><span>Да</span></label>
+       <label><input type="radio" id="logo2" name="logo" value="Не"><span>Не</span></label>
+      </div>
+     </fieldset>
+     <fieldset class="fl">
+      <legend>Имате ли текстове и снимки?</legend>
+      <div class="opts">
+       <label><input type="radio" id="cnt1" name="cnt" value="Да, всичко"><span>Да, всичко</span></label>
+       <label><input type="radio" id="cnt2" name="cnt" value="Част от тях"><span>Част от тях</span></label>
+       <label><input type="radio" id="cnt3" name="cnt" value="Още не"><span>Още не</span></label>
+      </div>
+     </fieldset>
+     <div class="fl">
+      <label for="when">За кога ви трябва?</label>
+      <select id="when" name="when">
+       <option>Колкото по-скоро</option>
+       <option>До месец</option>
+       <option>Няма бързане</option>
+      </select>
+     </div>
+    </div>
+    <div id="pq" hidden>
+     <div class="fl">
+      <label for="qname">Как да ви наричам?</label>
+      <input type="text" id="qname" name="qname" placeholder="име или име на бизнеса" autocomplete="off">
+     </div>
+     <div class="fl">
+      <label for="qtext">Вашият въпрос</label>
+      <textarea id="qtext" name="qtext" rows="4" placeholder="например: може ли сайтът да е и на английски?"></textarea>
+     </div>
+    </div>
+    <div class="btns"><button class="btn b1" type="submit">Подготви съобщението</button></div>
+    <p id="st" role="status"></p>
+    <div id="out" hidden>
+     <p>Съобщението още не е изпратено. Изпратете го вие от Viber или от имейла си.</p>
+     <textarea id="msg" rows="6" readonly aria-label="Готово съобщение"></textarea>
+     <div class="btns">
+      <a class="btn b1" id="toViber" href="viber://chat?number=%2B359885551961">Копирай и отвори Viber</a>
+      <a class="btn b2" id="toMail" href="mailto:petarwebdesigns@gmail.com">Изпрати по имейл</a>
+     </div>
+    </div>
+   </form>
+   <aside class="side rv">
+    <div class="ci"><span><i class="gl" style="--c:var(--sun);width:10px;height:10px"></i>Телефон и Viber</span><a class="cv" href="tel:+359885551961">0885551961</a><button class="cp" type="button" data-copy="0885551961">Копирай номера</button></div>
+    <div class="ci"><span><i class="gl sq" style="--c:var(--sky);width:10px;height:10px"></i>Имейл</span><a class="cv" href="mailto:petarwebdesigns@gmail.com">petarwebdesigns@gmail.com</a><button class="cp" type="button" data-copy="petarwebdesigns@gmail.com">Копирай имейла</button></div>
+    <p>Ако предпочитате да говорим направо, обадете се или ми пишете във Viber.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="w fg">
+  <div><a class="brand" href="#top"><span class="mk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Петър</a><p>Сайтове за малки бизнеси от София. Първо безплатно демо, после сайт за една седмица.</p></div>
+  <div><h3>Демо сайтове</h3><ul><li><a href="https://peturweb.github.io/seyed-demo/" target="_blank" rel="noopener">SEYED</a></li><li><a href="https://peturweb.github.io/dogue-demo/" target="_blank" rel="noopener">DOGUE</a></li><li><a href="https://peturweb.github.io/dava-demo/" target="_blank" rel="noopener">DAVA</a></li></ul></div>
+  <div><h3>Връзка</h3><ul><li><a href="tel:+359885551961">0885551961</a></li><li><a href="mailto:petarwebdesigns@gmail.com">petarwebdesigns@gmail.com</a></li><li><a href="#brif" data-mode="q">Изпратете запитване</a></li></ul></div>
+ </div>
+ <div class="w fb"><span>Петър, уеб дизайн, София</span><a href="#top">Към началото</a></div>
+</footer>
+
+<script>
+{
+const d=document,$=i=>d.getElementById(i),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=t=>1-(1-t)**3;
+
+// число, което тръгва от това, което се вижда в момента
+const tween=(el,to,ms)=>{
+ cancelAnimationFrame(el._a);
+ const from=+el.textContent||0;
+ if(rm||from===to){el.textContent=to;return}
+ const t0=performance.now(),f=n=>{const p=Math.min((n-t0)/ms,1);el.textContent=Math.round(from+(to-from)*ease(p));if(p<1)el._a=requestAnimationFrame(f)};
+ el._a=requestAnimationFrame(f);
+};
+
+// поява при скрол със стъпка 70ms между съседите; цените броят нагоре веднъж
+const rvs=[...d.querySelectorAll('.rv')];
+rvs.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.setProperty('--d',sib.indexOf(el)*70+'ms')});
+const show=el=>{el.classList.add('in');el.querySelectorAll('.cnt').forEach(c=>{const to=+c.dataset.to;c.style.minWidth=String(to).length+'ch';c.textContent='0';tween(c,to,650)})};
+if('IntersectionObserver' in window&&!rm){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.12});
+ rvs.forEach(el=>io.observe(el));
+}else rvs.forEach(el=>el.classList.add('in'));
+
+// ореол на бутоните, който следва показалеца
+d.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty('--x',e.clientX-r.left+'px');b.style.setProperty('--y',e.clientY-r.top+'px')});
+
+// формите в началото леко следват мишката
+const comp=$('comp');
+if(!rm&&matchMedia('(hover:hover)').matches){
+ comp.addEventListener('pointermove',e=>{const r=comp.getBoundingClientRect();comp.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*2);comp.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*2)});
+ comp.addEventListener('pointerleave',()=>{comp.style.setProperty('--px',0);comp.style.setProperty('--py',0)});
+}
+
+// калкулатор за първата година
+const dom=$('dom'),mon=$('mon'),segs=[...d.querySelectorAll('.sbar i')];
+const months=m=>m+(m===1?' месец':' месеца');
+const calc=()=>{
+ const dv=+dom.value,mv=+mon.value,parts=[100,dv,20*mv],t=parts[0]+parts[1]+parts[2];
+ $('domv').textContent=dv+' €';$('monv').textContent=months(mv);$('l2').textContent=dv+' €';$('l3').textContent=20*mv+' €';
+ let x=0;segs.forEach((s,i)=>{s.style.setProperty('--x',x/t*100);s.style.setProperty('--s',parts[i]/t);x+=parts[i]});
+ tween($('tot'),t,350);
+};
+dom.addEventListener('input',calc);mon.addEventListener('input',calc);calc();
+
+// въпроси: FLIP само с transform, поема се от текущата позиция
+const faq=$('faq'),qs=[...faq.children],below=[$('brif'),d.querySelector('footer')];
+faq.addEventListener('click',e=>{
+ const s=e.target.closest('summary');if(!s)return;
+ e.preventDefault();
+ const q=s.parentElement,els=[...qs.slice(qs.indexOf(q)+1),...below];
+ const before=els.map(x=>x.getBoundingClientRect().top);
+ q.open=!q.open;
+ if(rm)return;
+ els.forEach((x,i)=>{x.style.transition='none';x.style.transform='';x.style.transform='translateY('+(before[i]-x.getBoundingClientRect().top)+'px)'});
+ faq.offsetHeight;
+ els.forEach(x=>{x.style.transition='transform .36s cubic-bezier(.22,.8,.24,1)';x.style.transform=''});
+});
+
+// бриф или запитване
+const f=$('brief'),out=$('out'),msg=$('msg'),st=$('st');
+const isQ=()=>$('m2').checked;
+const setMode=()=>{$('pb').hidden=isQ();$('pq').hidden=!isQ();out.hidden=true;st.textContent=''};
+f.addEventListener('change',e=>{if(e.target.name==='mode')setMode()});
+d.querySelectorAll('[data-mode=q]').forEach(a=>a.addEventListener('click',()=>{$('m2').checked=true;setMode()}));
+const pick=n=>(f.querySelector('[name='+n+']:checked')||{}).value||'не съм отговорил';
+f.addEventListener('submit',e=>{
+ e.preventDefault();
+ let text;
+ if(isQ()){
+  const q=$('qtext').value.trim();
+  if(!q){st.textContent='Напишете въпроса си, за да подготвя съобщението.';$('qtext').focus();return}
+  const n=$('qname').value.trim();
+  text='Здравейте, Петър! '+(n?'Пише ви '+n+'. ':'')+'Имам въпрос:\n'+q;
+ }else{
+  const b=$('biz').value.trim();
+  if(!b){st.textContent='Напишете с няколко думи какъв е бизнесът ви.';$('biz').focus();return}
+  text='Здравейте, Петър! Видях страницата ви.\nБизнес: '+b+'\nЛого: '+pick('logo')+'\nТекстове и снимки: '+pick('cnt')+'\nСрок: '+$('when').value;
+ }
+ st.textContent='';
+ msg.value=text;
+ $('toMail').href='mailto:petarwebdesigns@gmail.com?subject='+encodeURIComponent(isQ()?'Запитване за сайт':'Сайт за бизнеса ми')+'&body='+encodeURIComponent(text);
+ out.hidden=false;msg.focus();msg.select();
+});
+const copy=(t,ok,bad)=>{try{navigator.clipboard.writeText(t).then(ok,bad)}catch(x){bad()}};
+$('toViber').addEventListener('click',()=>copy(msg.value,()=>st.textContent='Копирах съобщението. Поставете го в чата с мен във Viber.',()=>st.textContent='Не успях да копирам. Маркирайте текста горе и го копирайте ръчно.'));
+d.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const was=b.textContent;copy(b.dataset.copy,()=>{b.textContent='Копирано';setTimeout(()=>b.textContent=was,1600)},()=>{b.textContent='Копирайте ръчно'})});
+setMode();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
